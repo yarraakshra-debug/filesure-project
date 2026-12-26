@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="The financial journey of Tarangini Packaging Private Limited, year by year.">
+<title>Tarangini Packaging | Company Story</title>
+
+<style>
+:root {
+    --ink: #172b35;
+    --muted: #70818a;
+    --green: #176b52;
+    --green-light: #eaf4ef;
+    --blue: #3978a5;
+    --red: #c65b57;
+    --background: #f7f8f6;
+    --white: #ffffff;
+    --border: #e5eae7;
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--ink);
+    font-family: Inter, -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    width: min(1080px, calc(100% - 40px));
+    margin: auto;
+}
+
+header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand {
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    overflow-wrap: anywhere;
+}
+
+.brand span {
+    color: var(--green);
+}
+
+.header-label {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.hero {
+    padding: 75px 0 55px;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h1 {
+    max-width: 850px;
+    margin: 15px 0;
+    font-size: clamp(34px, 6vw, 57px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    overflow-wrap: anywhere;
+}
+
+.hero-description {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.badge {
+    background: var(--green-light);
+    color: var(--green);
+    border-radius: 30px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+section {
+    margin-bottom: 55px;
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 26px;
+    letter-spacing: -0.8px;
+    margin: 0 0 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 14px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    min-width: 0;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 23px;
+    min-width: 0;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-value {
+    font-size: clamp(23px, 4vw, 34px);
+    font-weight: 750;
+    letter-spacing: -1px;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+}
+
+.stat-note {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.chart-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.legend {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.chart-wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+
+#financialChart {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+.chart-note {
+    margin-top: 15px;
+    padding: 13px 15px;
+    background: #f5f7f5;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.chart-tooltip {
+    min-height: 50px;
+    padding: 12px;
+    margin-top: 12px;
+    background: #f5f7f5;
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--ink);
+}
+
+.gap-label {
+    color: var(--red);
+    font-weight: 700;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 27px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: #dce7df;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 30px 20px;
+    min-width: 0;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -25px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--green);
+    border: 3px solid var(--green-light);
+}
+
+.timeline-date {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.timeline-item h3 {
+    font-size: 17px;
+    margin: 5px 0;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.timeline-item .event-tag {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.revised-tag {
+    background: #edf2fb !important;
+    color: #416a9c !important;
+}
+
+.warning-tag {
+    background: #fff1ed !important;
+    color: #a94e43 !important;
+}
+
+.notes {
+    display: grid;
+    gap: 13px;
+}
+
+.note-item {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+    min-width: 0;
+}
+
+.note-item h3 {
+    font-size: 14px;
+    margin: 0 0 5px;
+}
+
+.note-item p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.empty-state {
+    padding: 35px 15px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--white);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: calc(100% - 30px);
+    }
+
+    .header-inner {
+        min-height: 65px;
+    }
+
+    .header-label {
+        display: none;
+    }
+
+    .hero {
+        padding: 48px 0 35px;
+    }
+
+    h1 {
+        letter-spacing: -1.2px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    section {
+        margin-bottom: 40px;
+    }
+
+    .timeline {
+        padding-left: 22px;
+    }
+
+    .timeline-item {
+        padding-left: 15px;
+    }
+
+    .timeline-item::before {
+        left: -20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container header-inner">
+        <div class="brand">
+            Tarangini <span>Packaging</span>
+        </div>
+        <div class="header-label">Company history · 2016–2025</div>
+    </div>
+</header>
+
+<main class="container">
+
+    <div id="companyContent">
+
+        <section class="hero">
+            <div class="eyebrow">Our journey</div>
+            <h1 id="companyName"></h1>
+
+            <p class="hero-description">
+                Every company has a story. Explore our financial journey,
+                important milestones and growth year by year.
+            </p>
+
+            <div class="hero-meta">
+                <span class="badge">Established 2016</span>
+                <span class="badge">Private Limited Company</span>
+                <span class="badge">Financial overview</span>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-heading">
+                <h2>Financial snapshot</h2>
+                <p>Latest available financial year.</p>
+            </div>
+
+            <div class="stats" id="stats"></div>
+        </section>
+
+        <section>
+            <div class="section-heading">
+                <h2>Financial performance</h2>
+                <p>Revenue and profit across the company's financial years.</p>
+            </div>
+
+            <div class="card">
+                <div class="chart-top">
+                    <strong>Year-by-year financial chart</strong>
+
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="legend-dot"
+                                  style="background:#176b52"></span>
+                            Revenue
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-dot"
+                                  style="background:#3978a5"></span>
+                            Profit / Loss
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-wrapper" id="chartContainer">
+                    <svg id="financialChart"
+                         viewBox="0 0 760 370"
+                         role="img"
+                         aria-label="Revenue and profit by financial year"></svg>
+                </div>
+
+                <div class="chart-tooltip" id="chartTooltip">
+                    Select a year in the chart to view its financial figures.
+                </div>
+
+                <div class="chart-note">
+                    All figures are in ₹ lakhs. Both series share the same
+                    vertical scale. The zero line is visible, so losses
+                    appear below zero. FY2020-21 is intentionally left
+                    blank because no accounts filing was supplied.
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-heading">
+                <h2>Our story, year by year</h2>
+                <p>Important company events from the available filings.</p>
+            </div>
+
+            <div class="card">
+                <div class="timeline" id="timeline"></div>
+            </div>
+        </section>
+
+        <section>
+            <div class="section-heading">
+                <h2>Data notes</h2>
+                <p>How the original company filings were interpreted.</p>
+            </div>
+
+            <div class="notes" id="dataNotes"></div>
+        </section>
+
+    </div>
+
+    <div id="emptyState" class="empty-state" hidden>
+        <h2>No company records available</h2>
+        <p>There are currently no filings to display.</p>
+    </div>
+
+</main>
+
+<footer>
+    <div class="container">
+        Tarangini Packaging Private Limited · Company financial history
+        <br><br>
+        Illustrative company and financial information.
+    </div>
+</footer>
+
+
+<script>
+
+// ======================================================
+// 1. EMBEDDED COMPANY DATA
+// ======================================================
+
+const companyData = {
+    "note": "This company and every figure are made up.",
+    "company": "Tarangini Packaging Private Limited",
+    "filings": [
+        {"id":"S1001","form":"Incorporation","filed":"2016-07-11","financial_year":null,"directors":["Meera Joshi","Arvind Rao"],"capital_inr":100000},
+
+        {"id":"S1014","form":"Accounts","filed":"2017-10-28","financial_year":"2016-17","unit":"rupees","revenue":1840000,"profit":-310000},
+
+        {"id":"S1015","form":"Annual return","filed":"2017-11-26","financial_year":"2016-17","shareholders":2},
+
+        {"id":"S1042","form":"Accounts","filed":"2018-10-30","financial_year":"2017-18","unit":"lakhs","revenue":96.4,"profit":4.1},
+
+        {"id":"S1043","form":"Annual return","filed":"2018-11-29","financial_year":"2017-18","shareholders":2},
+
+        {"id":"S1077","form":"Share allotment","filed":"2019-02-15","financial_year":null,"shares":15000,"raised_inr":4500000},
+
+        {"id":"S1081","form":"Accounts","filed":"29/10/2019","financial_year":"2018-19","unit":"lakhs","revenue":214.7,"profit":18.2},
+
+        {"id":"S1081","form":"Accounts","filed":"2019-10-29","financial_year":"2018-19","unit":"lakhs","revenue":214.7,"profit":18.2},
+
+        {"id":"S1102","form":"Loan registered","filed":"2020-01-20","financial_year":null,"lender":"Sample Bank","amount_inr":12000000},
+
+        {"id":"S1129","form":"Accounts","filed":"2021-01-12","financial_year":"2019-20","unit":"lakhs","revenue":198.3,"profit":-22.6},
+
+        {"id":"S1130","form":"Director left","filed":"2020-12-02","financial_year":null,"name":"Arvind Rao"},
+
+        {"id":"S1131","form":"Director joined","filed":"2020-12-02","financial_year":null,"name":"Farah Khan"},
+
+        {"id":"S1166","form":"Accounts","filed":"2022-10-27","financial_year":"2021-22","unit":"lakhs","revenue":402.9,"profit":31.5},
+
+        {"id":"S1171","form":"Accounts","filed":"2022-12-15","financial_year":"2021-22","unit":"lakhs","revenue":412.9,"profit":29.8,"note":"Revised"},
+
+        {"id":"S1190","form":"Loan repaid","filed":"2019-06-30","financial_year":null,"lender":"Sample Bank","amount_inr":12000000},
+
+        {"id":"S1204","form":"Accounts","filed":"2023-10-29","financial_year":"2022-23","unit":"crores","revenue":6.38,"profit":0.54},
+
+        {"id":"S1205","form":"Annual return","filed":"2023-11-28","financial_year":"2022-23","shareholders":5},
+
+        {"id":"S1239","form":"Accounts","filed":"2024-10-30","financial_year":"2023-24","unit":"lakhs","revenue":8.91,"profit":0.77},
+
+        {"id":"S1266","form":"Accounts","filed":"2025-10-30","financial_year":"2024-25","unit":"lakhs","revenue":1124.6,"profit":102.3}
+    ]
+};
+
+
+// ======================================================
+// 2. SAFE HELPERS
+// ======================================================
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function validNumber(value) {
+    return typeof value === "number" && Number.isFinite(value);
+}
+
+function formatLakhs(value) {
+    if (!validNumber(value)) return "—";
+
+    return new Intl.NumberFormat("en-IN", {
+        maximumFractionDigits: 2
+    }).format(value);
+}
+
+function formatMoney(value) {
+    if (!validNumber(value)) return "—";
+
+    return "₹ " + formatLakhs(value) + " lakh";
+}
+
+
+// ======================================================
+// 3. DATE PARSING
+// Supports YYYY-MM-DD and DD/MM/YYYY
+// ======================================================
+
+function parseDate(dateString) {
+
+    if (typeof dateString !== "string") return null;
+
+    let match;
+
+    if ((match = dateString.match(
+        /^(\d{4})-(\d{2})-(\d{2})$/
+    ))) {
+
+        const year = Number(match[1]);
+        const month = Number(match[2]);
+        const day = Number(match[3]);
+
+        const date = new Date(year, month - 1, day);
+
+        if (
+            date.getFullYear() === year &&
+            date.getMonth() === month - 1 &&
+            date.getDate() === day
+        ) {
+            return date;
+        }
+    }
+
+    if ((match = dateString.match(
+        /^(\d{2})\/(\d{2})\/(\d{4})$/
+    ))) {
+
+        const day = Number(match[1]);
+        const month = Number(match[2]);
+        const year = Number(match[3]);
+
+        const date = new Date(year, month - 1, day);
+
+        if (
+            date.getFullYear() === year &&
+            date.getMonth() === month - 1 &&
+            date.getDate() === day
+        ) {
+            return date;
+        }
+    }
+
+    return null;
+}
+
+function formatDate(dateString) {
+    const date = parseDate(dateString);
+
+    if (!date) return "Date unavailable";
+
+    return date.toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+}
+
+
+// ======================================================
+// 4. NORMALISE MONEY TO LAKHS
+// ======================================================
+
+function toLakhs(value, unit) {
+
+    if (!validNumber(value)) return null;
+
+    switch (unit) {
+
+        case "rupees":
+            return value / 100000;
+
+        case "lakhs":
+            return value;
+
+        case "crores":
+            return value * 100;
+
+        default:
+            return null;
+    }
+}
+
+
+// ======================================================
+// 5. VALIDATE AND DEDUPLICATE FILINGS
+// ======================================================
+
+function prepareFilings(rawFilings) {
+
+    if (!Array.isArray(rawFilings)) return [];
+
+    const seen = new Set();
+
+    return rawFilings.filter(record => {
+
+        if (
+            !record ||
+            typeof record !== "object" ||
+            Array.isArray(record)
+        ) {
+            return false;
+        }
+
+        if (
+            typeof record.id !== "string" ||
+            typeof record.form !== "string"
+        ) {
+            return false;
+        }
+
+        // Remove duplicate filing IDs.
+        if (seen.has(record.id)) {
+            return false;
+        }
+
+        seen.add(record.id);
+
+        return true;
+
+    }).map(record => ({
+        ...record,
+        parsedDate: parseDate(record.filed)
+    }));
+}
+
+
+// ======================================================
+// 6. FINANCIAL DATA
+// ======================================================
+
+function prepareFinancialData(filings) {
+
+    const accounts = filings.filter(filing =>
+        filing.form === "Accounts"
+    );
+
+    const grouped = {};
+
+    accounts.forEach(filing => {
+
+        if (
+            typeof filing.financial_year !== "string" ||
+            !/^\d{4}-\d{2}$/.test(filing.financial_year)
+        ) {
+            return;
+        }
+
+        const revenue = toLakhs(
+            filing.revenue,
+            filing.unit
+        );
+
+        const profit = toLakhs(
+            filing.profit,
+            filing.unit
+        );
+
+        if (revenue === null || profit === null) return;
+
+        const year = filing.financial_year;
+
+        if (!grouped[year]) {
+            grouped[year] = [];
+        }
+
+        grouped[year].push({
+            id: filing.id,
+            year,
+            revenue,
+            profit,
+            filed: filing.filed,
+            note: filing.note || ""
+        });
+
+    });
+
+    // Select the revised filing when available.
+    const financialYears = Object.keys(grouped).sort();
+
+    return financialYears.map(year => {
+
+        const records = grouped[year];
+
+        const revised = records.filter(record =>
+            record.note.toLowerCase().includes("revised")
+        );
+
+        // Prefer the revised record.
+        // Otherwise use the latest valid filing date.
+        const selected = revised.length
+            ? revised.sort((a, b) =>
+                (parseDate(b.filed) || 0) -
+                (parseDate(a.filed) || 0)
+              )[0]
+            : records.sort((a, b) =>
+                (parseDate(b.filed) || 0) -
+                (parseDate(a.filed) || 0)
+              )[0];
+
+        return {
+            ...selected,
+            revised: revised.length > 0,
+            duplicateCount: records.length
+        };
+
+    });
+}
+
+
+// ======================================================
+// 7. FINANCIAL YEAR RANGE
+// Explicitly preserve missing years.
+// ======================================================
+
+function completeYears(financialData) {
+
+    const lookup = new Map(
+        financialData.map(item => [item.year, item])
+    );
+
+    const years = [];
+
+    for (let year = 2016; year <= 2025; year++) {
+
+        const key = `${year}-${String(
+            (year + 1) % 100
+        ).padStart(2, "0")}`;
+
+        years.push({
+            year: key,
+            data: lookup.get(key) || null
+        });
+    }
+
+    return years;
+}
+
+
+// ======================================================
+// 8. FINANCIAL SNAPSHOT
+// ======================================================
+
+function renderStats(financialData) {
+
+    const latest = financialData[
+        financialData.length - 1
+    ];
+
+    if (!latest) {
+        $("stats").innerHTML =
+            '<div class="empty-state">No valid financial records.</div>';
+        return;
+    }
+
+    $("stats").innerHTML = `
+
+        <div class="stat-card">
+            <div class="stat-label">Latest revenue</div>
+            <div class="stat-value">
+                ${escapeHTML(formatLakhs(latest.revenue))}
+            </div>
+            <div class="stat-note">
+                FY ${escapeHTML(latest.year)}
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Latest profit</div>
+            <div class="stat-value">
+                ${escapeHTML(formatLakhs(latest.profit))}
+            </div>
+            <div class="stat-note">
+                ₹ lakhs · FY ${escapeHTML(latest.year)}
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Financial years available</div>
+            <div class="stat-value">
+                ${financialData.length}
+            </div>
+            <div class="stat-note">
+                Valid accounts records
+            </div>
+        </div>
+    `;
+}
+
+
+// ======================================================
+// 9. SVG FINANCIAL CHART
+// ======================================================
+
+function renderChart(years) {
+
+    const svg = $("financialChart");
+
+    const width = 760;
+    const height = 370;
+
+    const left = 65;
+    const right = 20;
+    const top = 35;
+    const bottom = 65;
+
+    const plotWidth = width - left - right;
+    const plotHeight = height - top - bottom;
+
+    const values = years
+        .filter(item => item.data)
+        .flatMap(item => [
+            item.data.revenue,
+            item.data.profit
+        ]);
+
+    if (!values.length) {
+        svg.innerHTML = `
+            <text x="380" y="180"
+                  text-anchor="middle"
+                  fill="#70818a">
+                No financial data available
+            </text>
+        `;
+        return;
+    }
+
+    const maxValue = Math.max(0, ...values);
+    const minValue = Math.min(0, ...values);
+
+    const range = Math.max(1, maxValue - minValue);
+
+    const padding = range * 0.12;
+
+    const upper = maxValue + padding;
+    const lower = minValue - padding;
+
+    const yPosition = value =>
+        top + ((upper - value) / (upper - lower)) * plotHeight;
+
+    const xPosition = index =>
+        left + index * (plotWidth / (years.length - 1));
+
+    const zeroY = yPosition(0);
+
+    let output = "";
+
+    // Horizontal grid lines.
+    for (let i = 0; i <= 5; i++) {
+
+        const value = upper - (i / 5) * (upper - lower);
+        const y = yPosition(value);
+
+        output += `
+            <line x1="${left}" y1="${y}"
+                  x2="${width-right}" y2="${y}"
+                  stroke="${Math.abs(value) < 0.000001 ? '#64756c' : '#edf0ed'}"
+                  stroke-width="${Math.abs(value) < 0.000001 ? 1.8 : 1}"
+                  ${Math.abs(value) < 0.000001 ? '' : 'stroke-dasharray="4 4"'} />
+
+            <text x="${left-10}" y="${y+4}"
+                  text-anchor="end"
+                  fill="#70818a"
+                  font-size="10">
+                ${formatLakhs(value)}
+            </text>
+        `;
+    }
+
+    // Zero line.
+    output += `
+        <text x="${width-right}"
+              y="${zeroY-8}"
+              text-anchor="end"
+              font-size="10"
+              fill="#64756c">
+            ZERO
+        </text>
+    `;
+
+    // X-axis labels.
+    years.forEach((item, index) => {
+
+        const x = xPosition(index);
+
+        output += `
+            <text x="${x}" y="${height-28}"
+                  text-anchor="middle"
+                  font-size="10"
+                  fill="${item.data ? '#70818a' : '#c65b57'}">
+                ${escapeHTML(item.year)}
+            </text>
+        `;
+
+        if (!item.data) {
+            output += `
+                <text x="${x}" y="${top+16}"
+                      text-anchor="middle"
+                      font-size="11"
+                      fill="#c65b57"
+                      font-weight="700">
+                    GAP
+                </text>
+            `;
+        }
+
+    });
+
+    // Build separate line segments so missing years
+    // are never interpolated or connected.
+
+    function buildSegments(key) {
+
+        let segments = [];
+        let current = [];
+
+        years.forEach((item, index) => {
+
+            if (!item.data) {
+
+                if (current.length) {
+                    segments.push(current);
+                    current = [];
+                }
+
+                return;
+            }
+
+            current.push({
+                x: xPosition(index),
+                y: yPosition(item.data[key]),
+                value: item.data[key],
+                year: item.year
+            });
+
+        });
+
+        if (current.length) segments.push(current);
+
+        return segments;
+    }
+
+    function drawSeries(key, color) {
+
+        const segments = buildSegments(key);
+
+        let result = "";
+
+        segments.forEach(segment => {
+
+            const points = segment.map(point =>
+                `${point.x},${point.y}`
+            ).join(" ");
+
+            if (segment.length > 1) {
+                result += `
+                    <polyline points="${points}"
+                        fill="none"
+                        stroke="${color}"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
+                `;
+            }
+
+            segment.forEach(point => {
+
+                const index = years.findIndex(
+                    item => item.year === point.year
+                );
+
+                const record = years[index].data;
+
+                result += `
+                    <circle cx="${point.x}"
+                            cy="${point.y}"
+                            r="5"
+                            fill="${color}"
+                            stroke="#ffffff"
+                            stroke-width="2"
+                            tabindex="0"
+                            role="button"
+                            aria-label="${escapeHTML(point.year)} ${key}: ${formatLakhs(point.value)} lakh"
+                            data-year="${escapeHTML(point.year)}"
+                            data-series="${key}"
+                            data-value="${point.value}"
+                            data-revenue="${record.revenue}"
+                            data-profit="${record.profit}"
+                            data-id="${escapeHTML(record.id)}"
+                            data-revised="${record.revised}">
+                    </circle>
+                `;
+            });
+
+        });
+
+        return result;
+    }
+
+    output += drawSeries("revenue", "#176b52");
+    output += drawSeries("profit", "#3978a5");
+
+    svg.innerHTML = output;
+
+    // Interactive chart points.
+    svg.querySelectorAll("circle[data-year]").forEach(circle => {
+
+        function showDetails() {
+
+            const year = circle.dataset.year;
+            const revenue = Number(circle.dataset.revenue);
+            const profit = Number(circle.dataset.profit);
+
+            $("chartTooltip").innerHTML = `
+
+                <strong>${escapeHTML(year)}</strong>
+
+                <br>
+                Revenue: ₹ ${escapeHTML(formatLakhs(revenue))} lakh
+
+                <br>
+                Profit / Loss:
+                <span style="color:${profit < 0 ? '#c65b57' : '#176b52'}">
+                    ₹ ${escapeHTML(formatLakhs(profit))} lakh
+                </span>
+
+                <br>
+                Filing: ${escapeHTML(circle.dataset.id)}
+
+                ${circle.dataset.revised === "true"
+                    ? '<br><strong>Revised figures</strong>'
+                    : ''
+                }
+            `;
+        }
+
+        circle.addEventListener("mouseenter", showDetails);
+        circle.addEventListener("focus", showDetails);
+        circle.addEventListener("click", showDetails);
+        circle.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                showDetails();
+            }
+        });
+
+    });
+
+}
+
+
+// ======================================================
+// 10. COMPANY TIMELINE
+// ======================================================
+
+function renderTimeline(filings) {
+
+    const events = [];
+
+    filings.forEach(filing => {
+
+        const date = filing.parsedDate;
+
+        if (!date) return;
+
+        const dateLabel = formatDate(filing.filed);
+
+        switch (filing.form) {
+
+            case "Incorporation":
+
+                events.push({
+                    date,
+                    title: "Company incorporated",
+                    description:
+                        `Tarangini Packaging Private Limited was incorporated with initial capital of ${formatMoney(filing.capital_inr / 100000)}. Founding directors: ${filing.directors.map(escapeHTML).join(" and ")}.`,
+                    tag: "Company founded"
+                });
+
+                break;
+
+            case "Share allotment":
+
+                events.push({
+                    date,
+                    title: "Share allotment",
+                    description:
+                        `${filing.shares.toLocaleString("en-IN")} shares were allotted, with ₹ ${formatLakhs(filing.raised_inr / 100000)} lakh raised.`,
+                    tag: "Capital raised"
+                });
+
+                break;
+
+            case "Loan registered":
+
+                events.push({
+                    date,
+                    title: "Loan registered",
+                    description:
+                        `A loan of ${formatMoney(filing.amount_inr / 100000)} was registered with ${escapeHTML(filing.lender)}.`,
+                    tag: "Financing"
+                });
+
+                break;
+
+            case "Loan repaid":
+
+                events.push({
+                    date,
+                    title: "Loan repayment recorded",
+                    description:
+                        `A repayment of ${formatMoney(filing.amount_inr / 100000)} relating to ${escapeHTML(filing.lender)} was recorded.`,
+                    tag: "Loan repayment"
+                });
+
+                break;
+
+            case "Director left":
+
+                events.push({
+                    date,
+                    title: "Director change",
+                    description:
+                        `${escapeHTML(filing.name)} left the board of directors.`,
+                    tag: "Leadership change"
+                });
+
+                break;
+
+            case "Director joined":
+
+                events.push({
+                    date,
+                    title: "New director joined",
+                    description:
+                        `${escapeHTML(filing.name)} joined the board of directors.`,
+                    tag: "Leadership change"
+                });
+
+                break;
+
+            case "Annual return":
+
+                events.push({
+                    date,
+                    title: "Shareholder update",
+                    description:
+                        `The annual return for FY ${escapeHTML(filing.financial_year)} reported ${filing.shareholders} shareholders.`,
+                    tag: "Annual return"
+                });
+
+                break;
+
+        }
+
+    });
+
+    events.sort((a, b) => a.date - b.date);
+
+    // Flag the loan chronology inconsistency.
+    const repayment = events.find(e =>
+        e.title === "Loan repayment recorded"
+    );
+
+    const registration = events.find(e =>
+        e.title === "Loan registered"
+    );
+
+    if (
+        repayment &&
+        registration &&
+        repayment.date < registration.date
+    ) {
+        repayment.warning = true;
+        registration.warning = true;
+    }
+
+    if (!events.length) {
+        $("timeline").innerHTML =
+            '<p>No company events available.</p>';
+        return;
+    }
+
+    $("timeline").innerHTML = events.map(event => `
+
+        <div class="timeline-item">
+
+            <div class="timeline-date">
+                ${escapeHTML(event.date.toLocaleDateString("en-IN", {
+                    month: "long",
+                    year: "numeric"
+                }))}
+            </div>
+
+            <h3>${escapeHTML(event.title)}</h3>
+
+            <p>${event.description}</p>
+
+            <span class="event-tag ${
+                event.warning ? "warning-tag" : ""
+            }">
+                ${escapeHTML(event.warning
+                    ? event.tag + " · Date inconsistency"
+                    : event.tag
+                )}
+            </span>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+// ======================================================
+// 11. DATA QUALITY NOTES
+// ======================================================
+
+function renderNotes() {
+
+    const notes = [
+
+        {
+            title: "Different financial units",
+            description:
+                "Financial filings use rupees, lakhs and crores. All revenue and profit figures are converted into ₹ lakhs. Rupees are divided by 1,00,000 and crores are multiplied by 100."
+        },
+
+        {
+            title: "Duplicate filing S1081",
+            description:
+                "S1081 appears twice with identical financial figures and dates written in different formats. Only one copy is used, preventing revenue and profit from being counted twice."
+        },
+
+        {
+            title: "Different date formats",
+            description:
+                "The date 29/10/2019 and the date 2019-10-29 represent the same day. Both date formats are parsed and displayed consistently."
+        },
+
+        {
+            title: "Revised financial figures for FY2021-22",
+            description:
+                "S1166 originally reported revenue of ₹402.9 lakh and profit of ₹31.5 lakh. S1171 is marked Revised, so the page uses its updated figures: revenue ₹412.9 lakh and profit ₹29.8 lakh."
+        },
+
+        {
+            title: "Missing financial year FY2020-21",
+            description:
+                "No accounts filing was provided for FY2020-21. The chart displays a visible gap rather than estimating or interpolating revenue or profit."
+        },
+
+        {
+            title: "Loss-making financial years",
+            description:
+                "Profit is negative in FY2016-17 and FY2019-20. Negative values are preserved and displayed below the zero line rather than converted into positive numbers."
+        },
+
+        {
+            title: "Non-financial filings",
+            description:
+                "Incorporation, annual returns, share allotment, director changes and loan records are not treated as revenue or profit. They are used only in the company timeline."
+        },
+
+        {
+            title: "Loan date inconsistency",
+            description:
+                "S1190 records a loan repayment on 30 June 2019, while S1102 records the loan registration on 20 January 2020. The repayment date comes first. Both events are shown using their recorded dates and flagged as inconsistent. No loan duration or repayment sequence is assumed."
+        },
+
+        {
+            title: "Financial filing order",
+            description:
+                "The original records are not consistently arranged by filing date. Financial results are ordered by financial year, while company events are ordered by their parsed filing dates."
+        },
+
+        {
+            title: "Large financial changes",
+            description:
+                "FY2022-23 reports ₹638 lakh revenue, FY2023-24 reports ₹8.91 lakh, and FY2024-25 reports ₹1,124.6 lakh. These values are preserved as reported after unit conversion. The unusually large changes should be verified against the original accounts before making business conclusions."
+        },
+
+        {
+            title: "Capital and loan figures",
+            description:
+                "Initial capital, share allotment proceeds and loan amounts are converted to lakhs when displayed. They are not added to operating revenue."
+        },
+
+        {
+            title: "Input validation",
+            description:
+                "Records without valid IDs, form names, dates or financial values are safely excluded from the relevant display. Empty filing lists show an informative message instead of breaking the page. Long names and notes wrap within their containers."
+        }
+
+    ];
+
+    $("dataNotes").innerHTML = notes.map(note => `
+
+        <div class="note-item">
+            <h3>${escapeHTML(note.title)}</h3>
+            <p>${escapeHTML(note.description)}</p>
+        </div>
+
+    `).join("");
+
+}
+
+
+// ======================================================
+// 12. APPLICATION INITIALISATION
+// ======================================================
+
+function init() {
+
+    const rawFilings = companyData.filings;
+
+    if (
+        !Array.isArray(rawFilings) ||
+        rawFilings.length === 0
+    ) {
+
+        $("companyContent").hidden = true;
+        $("emptyState").hidden = false;
+
+        return;
+    }
+
+    $("companyName").textContent =
+        companyData.company || "Company Financial History";
+
+    const filings = prepareFilings(rawFilings);
+
+    if (!filings.length) {
+
+        $("companyContent").hidden = true;
+        $("emptyState").hidden = false;
+
+        return;
+    }
+
+    const financialData = prepareFinancialData(filings);
+
+    const years = completeYears(financialData);
+
+    renderStats(financialData);
+
+    renderChart(years);
+
+    renderTimeline(filings);
+
+    renderNotes();
+
+}
+
+init();
+
+</script>
+
+</body>
+</html>
